@@ -1,0 +1,949 @@
+<!doctype html>
+<!--
+  AXVOVA — Home prototype v2 (static, no Shopify needed)
+  Source of truth for design + motion; ports to Dawn Liquid sections.
+  Copy = compliant version (brief/copy.md). Claims [Cn] DRAFT-LOCKED until
+  brief/compliance.md substantiation lands — softened wording used here.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F4F1EC">
+<!-- Preview deploy — claims are compliant-DRAFT pending FDA K-number + study refs. Keep out of search. -->
+<meta name="robots" content="noindex, nofollow">
+<title>AXVOVA. Professional light therapy, refined for everyday</title>
+<meta name="description" content="AXVOVA. FDA-cleared red and near-infrared light therapy, refined into a calm ten-minute ritual. 90-day results guarantee.">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AXVOVA">
+<meta property="og:title" content="AXVOVA. Professional light therapy, refined for everyday">
+<meta property="og:description" content="FDA-cleared red & near-infrared light therapy, distilled into a ten-minute ritual. 90-day results guarantee.">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="img/hero-poster.jpg">
+<!-- TODO: make og:image + og:url absolute (https://axvova.com/...) at production deploy -->
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AXVOVA. Professional light therapy, refined for everyday">
+<meta name="twitter:description" content="FDA-cleared red & near-infrared light therapy, distilled into a ten-minute ritual.">
+<meta name="twitter:image" content="img/hero-poster.jpg">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:ital,opsz,wght@1,18..72,300;1,18..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+  :root{
+    --bg:#F4F1EC; --bg-elev:#ECE7DF; --fg:#1A1714; --fg-muted:#6B645B;
+    --line:#DAD3C8; --glow:#E8543C; --glow-2:#FF7A5C;
+    --ease:cubic-bezier(.16,1,.3,1); --maxw:1280px;
+    --display:"Schibsted Grotesk","Inter",system-ui,sans-serif;
+    --body:"Inter",system-ui,sans-serif;
+    --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  }
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--bg);color:var(--fg);font-family:var(--body);
+    font-size:17.5px;line-height:1.7;letter-spacing:-.005em;
+    -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+  ::selection{background:rgba(26,23,20,.14);color:var(--fg)}
+  h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.05;letter-spacing:-.022em;text-wrap:balance}
+  h1{font-size:clamp(3rem, 1.4rem + 5.4vw, 6.6rem);font-weight:500;line-height:.99;letter-spacing:-.028em}
+  h2{font-size:clamp(2.6rem, 1.6rem + 3vw, 4.6rem);font-weight:500;line-height:1.04}
+  h3{font-size:clamp(1.55rem, 1.05rem + 1.4vw, 2.15rem);font-weight:500;line-height:1.12}
+  p{color:rgba(26,23,20,.78)}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 36px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .eyebrow{display:inline-block;font-size:.74rem;font-weight:500;text-transform:uppercase;letter-spacing:.24em;color:var(--fg-muted)}
+  section{padding:clamp(96px,11vw,184px) 0}
+  .rule{height:1px;background:var(--line);border:0}
+
+  /* Buttons */
+  .btn{display:inline-flex;align-items:center;gap:.6em;font:500 .95rem var(--body);letter-spacing:.01em;
+    padding:1.15em 2.3em;border:1px solid var(--fg);background:var(--fg);color:var(--bg);
+    cursor:pointer;transition:transform .32s var(--ease),box-shadow .32s var(--ease)}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 14px 36px -18px rgba(26,23,20,.55)}
+  .btn:active{transform:translateY(0)}
+  .btn--ghost{background:transparent;color:var(--fg);border-color:var(--line)}
+  .btn--ghost:hover{border-color:var(--fg);box-shadow:none}
+  :focus-visible{outline:2px solid var(--glow);outline-offset:3px;border-radius:1px}
+
+  /* Header */
+  header{position:fixed;inset:0 0 auto;z-index:60;border-bottom:1px solid transparent;
+    transition:background .35s var(--ease),border-color .35s var(--ease)}
+  header.solid{background:rgba(244,241,236,.86);backdrop-filter:saturate(150%) blur(12px);border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand{font:600 1.35rem var(--display);letter-spacing:.24em;transition:color .35s var(--ease)}
+  .nav-links{display:flex;gap:36px;font-size:.92rem;color:var(--fg-muted);transition:color .35s var(--ease)}
+  /* Hero is light — the header keeps its default dark text over it. */
+  .nav-links a{transition:color .2s var(--ease)}
+  .nav-links a:hover{color:var(--fg)}
+  .menu-btn{display:none;background:none;border:0;font:600 .85rem var(--body);
+    text-transform:uppercase;letter-spacing:.15em;color:var(--fg);cursor:pointer}
+  .mobile{position:fixed;inset:0;z-index:55;background:var(--bg);display:flex;
+    flex-direction:column;align-items:center;justify-content:center;gap:30px;
+    font:500 1.6rem var(--display);opacity:0;pointer-events:none;transition:opacity .3s var(--ease)}
+  .mobile.open{opacity:1;pointer-events:auto}
+  @media(max-width:760px){.nav-links,.nav>.btn{display:none}.menu-btn{display:block}}
+
+  /* Hero — full-screen rotating-mask video on white, text overlaid lower-left */
+  .hero{position:relative;isolation:isolate;overflow:clip;min-height:100svh;
+    display:flex;align-items:flex-end;background:#fff;color:var(--fg)}
+  .hero-media{position:absolute;inset:0;z-index:-1;overflow:hidden;background:#fff}
+  .hero-vid{width:100%;height:100%;object-fit:cover;display:block}
+  /* iOS: hide the inline-video play-button overlay — the hero autoplays muted */
+  .hero-vid::-webkit-media-controls-start-playback-button,
+  .hero-vid::-webkit-media-controls-overlay-play-button,
+  .hero-vid::-webkit-media-controls-panel,
+  .hero-vid::-webkit-media-controls{display:none!important;-webkit-appearance:none;appearance:none}
+  .hero-scrim{position:absolute;inset:0;pointer-events:none;
+    background:
+      linear-gradient(0deg,rgba(255,255,255,.97) 0%,rgba(255,255,255,.6) 24%,rgba(255,255,255,0) 53%),
+      linear-gradient(92deg,rgba(255,255,255,.93) 0%,rgba(255,255,255,.44) 30%,rgba(255,255,255,0) 57%)}
+  .hero-inner{width:100%;padding-top:140px;padding-bottom:clamp(58px,9vw,124px)}
+  .hero-title{margin:0 0 .4em;max-width:16ch}
+  .hero-l1,.hero-l2{display:block}
+  .hero-l1{font-family:var(--display);font-weight:500;
+    font-size:clamp(2.6rem, 1.1rem + 4.6vw, 6rem);line-height:.99;letter-spacing:-.028em}
+  .hero-l2{font-family:var(--serif);font-style:italic;font-weight:300;
+    font-size:clamp(2.8rem, 1.1rem + 5vw, 6.4rem);line-height:1;letter-spacing:-.012em}
+  .hero-sub{font-size:1.12rem;max-width:38ch;margin:0 0 2em;
+    color:rgba(26,23,20,.72);line-height:1.62}
+  .hero-link{display:inline-block;font:500 .95rem var(--body);letter-spacing:.015em;
+    color:var(--fg);border-bottom:1px solid rgba(26,23,20,.32);padding-bottom:4px;
+    transition:border-color .25s var(--ease)}
+  .hero-link:hover{border-bottom-color:var(--fg)}
+  .hero-title,.hero-sub,.hero-link{opacity:0;transform:translateY(26px);
+    animation:hero-in 1.15s cubic-bezier(.2,.8,.2,1) forwards}
+  .hero-sub{animation-delay:.14s}
+  .hero-link{animation-delay:.26s}
+  @keyframes hero-in{to{opacity:1;transform:none}}
+  .scrollcue{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);
+    font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:rgba(244,241,236,.62);
+    animation:cue 2.6s ease-in-out infinite}
+  @keyframes cue{0%,100%{opacity:.4;transform:translate(-50%,0)}50%{opacity:.9;transform:translate(-50%,5px)}}
+
+  /* Proof strip (Kanva-banked) */
+  .proof{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line);background:var(--line);gap:1px}
+  .proof div{background:var(--bg);padding:34px 18px;text-align:center}
+  .proof svg{width:25px;height:25px;display:block;margin:0 auto 13px;stroke:var(--fg);stroke-width:1.35;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .proof strong{display:block;font:600 1.02rem var(--display);margin-bottom:5px}
+  .proof span{font-size:.83rem;color:var(--fg-muted)}
+  @media(max-width:760px){.proof{grid-template-columns:repeat(2,1fr)}}
+
+  .two{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(40px,7vw,108px);align-items:center}
+  @media(max-width:860px){.two{grid-template-columns:1fr;gap:38px}}
+  .lede{max-width:30ch}
+  .panel{aspect-ratio:4/5;display:flex;align-items:center;justify-content:center;
+    color:rgba(244,241,236,.55);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
+    background:
+      radial-gradient(58% 52% at 50% 44%,rgba(255,122,92,.46),rgba(232,84,60,.10) 56%,transparent 76%),
+      linear-gradient(158deg,#241f1b,#15110e)}
+  .panel-img{aspect-ratio:4/5;overflow:hidden;background:var(--bg-elev);margin:0}
+  .panel-img img{width:100%;height:100%;object-fit:cover;display:block}
+
+  /* How it works — ritual (Kanva-banked) */
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}
+  .steps article{background:var(--bg);padding:clamp(36px,4.2vw,60px)}
+  .steps .ritual-head{display:flex;align-items:flex-end;justify-content:space-between;
+    gap:18px;padding-bottom:clamp(22px,2.4vw,32px);margin-bottom:clamp(22px,2.4vw,30px);
+    border-bottom:1px solid var(--line)}
+  .steps .n{font:500 1rem var(--display);color:var(--fg-muted);letter-spacing:.1em;line-height:1}
+  .steps .ritual-icon{width:clamp(42px,4vw,56px);height:clamp(42px,4vw,56px);
+    color:var(--fg);flex:none;display:block}
+  .steps .ritual-icon svg{width:100%;height:100%;fill:none;stroke:currentColor;
+    stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}
+  .steps h3{margin:.15em 0 .45em}
+  .steps p{font-size:.97rem;max-width:32ch}
+  .ritual-icon .pulse{transform-origin:12px 12px;animation:ritualPulse 2.6s var(--ease) infinite}
+  .ritual-icon .glow{transform-origin:12px 12px;animation:ritualGlow 2.6s var(--ease) infinite}
+  .ritual-icon .turn{transform-origin:12px 12px;animation:ritualTurn 6s linear infinite}
+  .ritual-icon .cycle{transform-origin:12px 12px;animation:ritualCycle 5s linear infinite}
+  @keyframes ritualPulse{0%,100%{transform:scale(1);opacity:.85}50%{transform:scale(1.08);opacity:1}}
+  @keyframes ritualGlow{0%,100%{opacity:.0}50%{opacity:.55}}
+  @keyframes ritualTurn{0%{transform:rotate(0)}50%{transform:rotate(180deg)}100%{transform:rotate(360deg)}}
+  @keyframes ritualCycle{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+  @media (prefers-reduced-motion:reduce){
+    .ritual-icon .pulse,.ritual-icon .glow,.ritual-icon .turn,.ritual-icon .cycle{animation:none}
+  }
+  @media(max-width:760px){.steps{grid-template-columns:1fr}}
+
+  /* Benefits — Kanva-style bento */
+  .bento-head{display:flex;justify-content:space-between;align-items:flex-end;
+    gap:28px 48px;flex-wrap:wrap;margin-bottom:clamp(34px,4vw,58px)}
+  .dual{margin:0}
+  .dual .d1,.dual .d2{display:block}
+  .dual .d1{font-family:var(--display);font-weight:500;line-height:1.03;
+    letter-spacing:-.024em;font-size:clamp(2.1rem, 1.3rem + 2.5vw, 3.5rem)}
+  .dual .d2{font-family:var(--serif);font-style:italic;font-weight:300;line-height:1.05;
+    letter-spacing:-.012em;font-size:clamp(2.25rem, 1.35rem + 2.7vw, 3.75rem)}
+  .bento-guarantee{display:flex;align-items:center;gap:13px;padding-bottom:7px}
+  .bento-guarantee svg{width:34px;height:34px;color:var(--fg);flex:none}
+  .bento-guarantee strong{display:block;font:500 .95rem var(--display);letter-spacing:-.01em}
+  .bento-guarantee span{font-size:.84rem;color:var(--fg-muted)}
+  .bento-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:16px}
+  .bento-img{margin:0;overflow:hidden;border-radius:16px;background:var(--bg-elev);aspect-ratio:4/5}
+  .bento-img img{width:100%;height:100%;object-fit:cover;display:block}
+  .bento-cards{display:flex;flex-direction:column;gap:16px}
+  .bcard{background:var(--bg-elev);border-radius:16px;flex:1;
+    padding:clamp(28px,3vw,42px);display:flex;flex-direction:column;justify-content:center}
+  .bcard .bicon{width:30px;height:30px;margin-bottom:16px;color:var(--fg)}
+  .bcard h3{margin-bottom:.4em}
+  .bcard p{font-size:.95rem;max-width:32ch}
+  @media(max-width:860px){
+    .bento-grid{grid-template-columns:1fr}
+    .bento-img{aspect-ratio:3/2}
+  }
+  .micro{font-size:.79rem;color:var(--fg-muted);margin-top:40px;text-align:center}
+
+  .band{margin:0;width:100%;overflow:hidden;background:var(--bg-elev);aspect-ratio:3/2;max-height:62vh}
+  .band img{width:100%;height:100%;object-fit:cover;display:block}
+  .band--tall{aspect-ratio:3/2;max-height:70vh}
+  @media(max-width:760px){.band{aspect-ratio:4/5;max-height:none}}
+
+  /* Testimonial — Kanva-style: image, two-font quote, stars, attribution */
+  .testimonial{max-width:900px;margin:0 auto;text-align:center}
+  .t-thumb{width:clamp(208px,27vw,330px);height:clamp(208px,27vw,330px);
+    margin:0 auto clamp(34px,4vw,54px);
+    border-radius:24px;overflow:hidden;background:var(--bg);
+    box-shadow:0 30px 64px -30px rgba(26,23,20,.6)}
+  .t-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+  /* testimonial image scroll-in: scale + fade + de-blur, richer than the text reveal */
+  @media (prefers-reduced-motion: no-preference){
+    .js-reveal .t-thumb.reveal{opacity:0;transform:translateY(30px) scale(.86);filter:blur(8px);
+      transition:opacity 1.1s var(--ease),transform 1.2s var(--ease),filter 1.1s var(--ease);
+      will-change:opacity,transform,filter}
+    .js-reveal .t-thumb.reveal.in{opacity:1;transform:none;filter:none}
+  }
+  .t-quote{margin:0 auto;max-width:21ch;
+    font-size:clamp(1.85rem, 1rem + 2.7vw, 3.35rem);line-height:1.16;letter-spacing:-.018em}
+  .tq-sans{font-family:var(--display);font-weight:500}
+  .tq-serif{font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-.008em}
+  .stars{color:var(--fg-muted);letter-spacing:.3em;font-size:.82rem}
+  .testimonial .stars{margin:clamp(26px,3vw,38px) 0 14px}
+  .t-name{font:500 1rem var(--display);margin:0}
+  .t-role{font-size:.83rem;color:var(--fg-muted);margin-top:3px}
+
+  .offer .big{font:500 clamp(2.2rem, 1.3rem + 3.2vw, 3.8rem) var(--display);margin:.25em 0;line-height:1.04}
+  .offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,7vw,108px);align-items:center}
+  .offer-img-wrap{aspect-ratio:1/1;overflow:hidden;background:var(--bg-elev)}
+  .offer-img{width:100%;height:100%;object-fit:cover;display:block}
+  .offer-copy{max-width:38ch}
+  @media(max-width:860px){.offer-grid{grid-template-columns:1fr;gap:40px;text-align:center}.offer-copy{margin:0 auto}}
+
+  /* FAQ accordion */
+  .faq{max-width:760px;margin:0 auto}
+  .faq details{border-top:1px solid var(--line)}
+  .faq details:last-of-type{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;padding:28px 4px;display:flex;
+    justify-content:space-between;align-items:center;gap:24px;font:500 1.12rem var(--display)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";color:var(--fg-muted);font-size:1.4rem;transition:transform .25s var(--ease)}
+  .faq details[open] summary::after{transform:rotate(45deg)}
+  .faq p{padding:0 4px 28px;font-size:.96rem;max-width:62ch}
+
+  .trust{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-block:1px solid var(--line)}
+  .trust div{background:var(--bg);padding:46px 20px;text-align:center;font-size:.88rem;color:var(--fg-muted)}
+  .trust strong{display:block;font:600 1rem var(--display);color:var(--fg);margin-bottom:6px}
+  @media(max-width:760px){.trust{grid-template-columns:repeat(2,1fr)}}
+
+  .news{text-align:center;background:var(--bg-elev)}
+  .news h2{margin:.3em auto;max-width:18ch}
+  .news form{display:flex;gap:10px;max-width:440px;margin:30px auto 0}
+  .news input{flex:1;padding:1em 1.2em;border:1px solid var(--line);background:var(--bg);font:inherit;color:var(--fg)}
+  .news input:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
+
+  /* Instagram — 3D coverflow */
+  .ig{padding:clamp(84px,9vw,144px) 0 clamp(64px,7vw,108px);text-align:center;overflow:hidden}
+  .ig-head{display:inline-flex;align-items:center;gap:.32em;flex-wrap:wrap;justify-content:center;
+    margin:0 0 clamp(42px,5vw,66px);font-size:clamp(1.85rem, 1.1rem + 2.1vw, 3.1rem);line-height:1.1}
+  .ig-head .ig-s1{font-family:var(--display);font-weight:500;letter-spacing:-.022em}
+  .ig-head .ig-s2{font-family:var(--serif);font-style:italic;font-weight:300;letter-spacing:-.01em}
+  .ig-head .ig-chip{width:.94em;height:.94em;border-radius:50%;object-fit:cover;
+    transform:rotate(-7deg);box-shadow:0 7px 18px -9px rgba(26,23,20,.6)}
+
+  /* coverflow */
+  .cf{--cf-card-w:clamp(190px, 14rem + 4vw, 270px);position:relative;width:100%}
+  .cf-stage{position:relative;height:calc(var(--cf-card-w) * 1.25 + 3rem);
+    perspective:1600px;perspective-origin:50% 44%}
+  .cf-card{position:absolute;top:50%;left:50%;width:var(--cf-card-w);
+    transform:translate(-50%,-50%);transform-origin:50% 50%;
+    transition:transform .72s var(--ease),opacity .5s var(--ease)}
+  .cf-card-btn{display:block;width:100%;aspect-ratio:4/5;padding:0;border:0;
+    background:var(--bg-elev);border-radius:16px;overflow:hidden;cursor:pointer;
+    box-shadow:0 30px 56px -34px rgba(26,23,20,.7)}
+  .cf-card-btn img{width:100%;height:100%;object-fit:cover;display:block}
+  .cf-card-btn:focus-visible{outline:2px solid var(--glow);outline-offset:4px}
+  .cf-card-title{display:block;margin-top:14px;font-size:.84rem;letter-spacing:.01em;
+    color:var(--fg-muted);opacity:0;filter:blur(2px);
+    transition:opacity .5s var(--ease),filter .5s var(--ease)}
+  .cf-card.is-active .cf-card-title{opacity:1;filter:none}
+
+  .cf-controls{display:flex;align-items:center;justify-content:center;gap:18px;
+    margin-top:clamp(28px,3.4vw,46px)}
+  .cf-arrow{display:flex;align-items:center;justify-content:center;width:44px;height:44px;
+    border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--fg);
+    cursor:pointer;transition:border-color .2s var(--ease),opacity .2s var(--ease)}
+  .cf-arrow:hover:not(:disabled){border-color:var(--fg)}
+  .cf-arrow:disabled{opacity:.32;cursor:not-allowed}
+  .cf-arrow svg{width:20px;height:20px}
+  .cf-dots{display:flex;align-items:center;gap:9px}
+  .cf-dot{height:8px;width:8px;padding:0;border:0;border-radius:99px;cursor:pointer;
+    background:var(--line);transition:width .3s var(--ease),background-color .3s var(--ease)}
+  .cf-dot[aria-current="true"]{width:30px;background:var(--fg)}
+  .cf-arrow:focus-visible,.cf-dot:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+
+  @media(prefers-reduced-motion:reduce){
+    .cf-card,.cf-card-title{transition:none}
+  }
+
+  footer{background:var(--fg);color:rgba(244,241,236,.7);padding:74px 0 50px;font-size:.88rem}
+  footer .cols{display:flex;justify-content:space-between;flex-wrap:wrap;gap:40px}
+  footer a{color:rgba(244,241,236,.7);display:block;margin:.55em 0;transition:color .2s}
+  footer a:hover{color:#fff}
+  footer .fbrand{font:600 1.4rem var(--display);letter-spacing:.24em;color:#fff}
+  footer .legal{margin-top:50px;border-top:1px solid rgba(244,241,236,.16);padding-top:24px;
+    font-size:.76rem;color:rgba(244,241,236,.72);max-width:80ch}
+
+  /* ============================================================
+     SCROLL-REVEAL SYSTEM — Framer-signature choreography.
+     Text rises + de-blurs; media wipes open + settles from a soft
+     zoom. Gated on .js-reveal (added by the script below) so
+     noscript users and crawlers always see the content as-is.
+     ============================================================ */
+  @media (prefers-reduced-motion: no-preference){
+    /* Text & content blocks — rise, fade, sharpen */
+    .js-reveal .reveal{opacity:0;transform:translateY(42px);filter:blur(6px);
+      transition:opacity 1.05s var(--ease),transform 1.15s var(--ease),filter 1.05s var(--ease);
+      will-change:opacity,transform,filter}
+    .js-reveal .reveal.in{opacity:1;transform:none;filter:none}
+    /* Hairline-grid cells fill in place — fade + sharpen, no travel */
+    .js-reveal .reveal.reveal--cell{transform:none}
+
+    /* Media — clip-path wipe open + the image settles from a soft zoom.
+       Reveal touches only opacity + clip-path on the wrapper, never its
+       transform, so it never fights the scroll parallax (data-par). */
+    .js-reveal .reveal-img{opacity:0;clip-path:inset(0 0 13% 0);
+      transition:opacity 1.1s var(--ease),clip-path 1.3s var(--ease)}
+    .js-reveal .reveal-img.in{opacity:1;clip-path:inset(0 0 0 0)}
+    .js-reveal .reveal-img > img{transform:scale(1.14);
+      transition:transform 1.7s var(--ease);will-change:transform}
+    /* After the reveal settles, the photo keeps a slow editorial drift
+       (Ken Burns). Animation delay matches the reveal transition so there's
+       no jump. Cancelled under prefers-reduced-motion below. */
+    .js-reveal .reveal-img.in > img{transform:scale(1);
+      animation:kenburnsA 26s 1.7s ease-in-out infinite alternate}
+    .js-reveal .reveal-img.in.kb-b > img{animation-name:kenburnsB}
+    .js-reveal .reveal-img.in.kb-c > img{animation-name:kenburnsC}
+    @keyframes kenburnsA{
+      from{transform:scale(1) translate3d(0,0,0)}
+      to{transform:scale(1.055) translate3d(-1.4%,-1.1%,0)}
+    }
+    @keyframes kenburnsB{
+      from{transform:scale(1) translate3d(0,0,0)}
+      to{transform:scale(1.06) translate3d(1.4%,-1%,0)}
+    }
+    @keyframes kenburnsC{
+      from{transform:scale(1.03) translate3d(.6%,.6%,0)}
+      to{transform:scale(1.07) translate3d(-1.2%,-1.4%,0)}
+    }
+    /* keep rounded corners intact through the wipe */
+    .js-reveal .bento-img.reveal-img{clip-path:inset(0 0 13% 0 round 16px)}
+    .js-reveal .bento-img.reveal-img.in{clip-path:inset(0 0 0 0 round 16px)}
+  }
+  /* Scroll-linked parallax target (Framer "scroll transform") */
+  [data-par]{will-change:transform}
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .scrollcue,.hero-title,.hero-sub,.hero-link{animation:none;opacity:1;transform:none}
+    .js-reveal .reveal,.js-reveal .reveal-img,.js-reveal .reveal-img > img,
+    .js-reveal .t-thumb.reveal{opacity:1;transform:none;filter:none;clip-path:none;transition:none;animation:none}
+    [data-par]{transform:none!important}
+  }
+</style>
+
+<!-- Structured data: Organization + FAQPage (Product schema added once price + image final) -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "AXVOVA",
+  "description": "Professional light therapy, refined for everyday. FDA-cleared red and near-infrared light therapy.",
+  "slogan": "Stay in the light."
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Is it safe for my eyes and skin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AXVOVA is designed for comfortable at-home use. Follow the included guidance; eye comfort and contraindications are covered on the Safety page. If irritation occurs, stop use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly will I see results?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Skin renewal compounds with consistent use over weeks rather than days. Individual results vary. There is no guaranteed timeline."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How long is each session?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "About ten minutes a day, following the device's recommended protocol."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is it really FDA cleared?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "AXVOVA uses FDA-cleared device technology (cleared, not approved; they're different regulatory terms). Details on the Science page."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What does the 90-day guarantee cover?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "If you don't see a difference within 90 days, you're covered by our money-back guarantee. Full terms on the Guarantee & Returns page."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <div class="brand">AXVOVA</div>
+    <nav class="nav-links">
+      <a href="#science">Science</a>
+      <a href="#results">Results</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn" href="#offer">Shop AXVOVA</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+  </div>
+</header>
+<div class="mobile" id="mobile">
+  <a href="#science">Science</a><a href="#results">Results</a>
+  <a href="#faq">FAQ</a><a href="#offer">Shop AXVOVA</a>
+</div>
+
+<main id="main">
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-media">
+    <video class="hero-vid" autoplay muted loop playsinline webkit-playsinline preload="auto"
+           poster="img/hero-poster.jpg" width="1920" height="1080" aria-hidden="true">
+      <source src="img/hero-rotate.mp4" type="video/mp4">
+    </video>
+    <div class="hero-scrim"></div>
+  </div>
+  <div class="wrap hero-inner">
+    <h1 class="hero-title">
+      <span class="hero-l1">Professional</span>
+      <span class="hero-l2">light therapy.</span>
+    </h1>
+    <p class="hero-sub">Red and near-infrared light, refined into a calm ten-minute ritual you'll actually keep. No clinic. No appointments.</p>
+    <a class="hero-link" href="#offer">Shop AXVOVA</a>
+  </div>
+</section>
+
+<!-- PROOF STRIP -->
+<div class="proof">
+  <!-- [C1] FDA wording gated on K-number -->
+  <div class="reveal reveal--cell">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 2.7v5.1c0 4.8-3 8-7 9.9-4-1.9-7-5.1-7-9.9V5.7z"/><path d="M8.8 12l2.2 2.2 4.2-4.4"/></svg>
+    <strong>FDA cleared</strong><span>Cleared device technology</span>
+  </div>
+  <div class="reveal reveal--cell">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 3H6.5v18h11V7z"/><path d="M13.5 3v4h4"/><path d="M9.2 12h5.6M9.2 15.5h5.6"/></svg>
+    <strong>Clinically studied</strong><span>Built on published research</span>
+  </div>
+  <div class="reveal reveal--cell">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4v4.4h-4.4"/></svg>
+    <strong>90-day guarantee</strong><span>Results, or your money back</span>
+  </div>
+  <div class="reveal reveal--cell">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9.5h-11z"/><path d="M13.5 9.5h4l4 3.2v3.3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>
+    <strong>Free US shipping</strong><span>Discreet, fast dispatch</span>
+  </div>
+</div>
+
+<!-- PROBLEM -->
+<section>
+  <div class="wrap two">
+    <div class="reveal">
+      <p class="eyebrow">The problem</p>
+      <h2 class="lede">The mirror doesn't lie. Nothing you've tried has lasted.</h2>
+    </div>
+    <p class="reveal">Every morning you notice it. Creams sit on the surface. The repair you actually want happens deeper, and it needs energy to run. You haven't been doing the wrong things. You've been missing the input.</p>
+  </div>
+</section>
+
+
+<!-- MECHANISM -->
+<section id="science">
+  <div class="wrap two">
+    <figure class="panel-img reveal-img" data-par="36">
+      <img src="img/mechanism-1200.jpg"
+           srcset="img/mechanism-800.jpg 800w, img/mechanism-1200.jpg 1200w"
+           sizes="(max-width: 860px) 100vw, 50vw"
+           width="1200" height="1500"
+           alt="A woman reclining with eyes closed wearing the AXVOVA full-face LED mask, soft warm red glow across her skin in calm natural daylight."
+           loading="lazy" decoding="async">
+    </figure>
+    <div class="reveal">
+      <p class="eyebrow">The mechanism</p>
+      <h2>Light is the input your skin's repair runs on.</h2>
+      <p style="margin-top:1.2em">Specific wavelengths of red and near-infrared light reach skin cells and support the body's own renewal pathways. AXVOVA delivers professional-grade light evenly across the face. Wireless, comfortable, ten minutes a day while you wind down. No clinic. No appointments.</p>
+      <!-- [C2][C3][C8] exact wavelengths, irradiance & protocol inserted on substantiation -->
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS — ritual -->
+<section style="background:var(--bg-elev)">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="display:block;text-align:center;margin-bottom:46px">The ritual</p>
+    <div class="steps">
+      <article class="reveal reveal--cell">
+        <div class="ritual-head">
+          <span class="ritual-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle class="glow" cx="12" cy="12" r="9" stroke="var(--accent)" stroke-width="2.2" opacity="0"/><path d="M12 3v8" class="pulse"/><path d="M6.5 7.5a8 8 0 1 0 11 0"/></svg>
+          </span>
+          <span class="n">01</span>
+        </div>
+        <h3>Power on</h3>
+        <p>Cordless and weightless. Settle in wherever you unwind.</p>
+      </article>
+      <article class="reveal reveal--cell">
+        <div class="ritual-head">
+          <span class="ritual-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><g class="turn"><path d="M7 3h10M7 21h10"/><path d="M7 3c0 4 5 6 5 9s-5 5-5 9"/><path d="M17 3c0 4-5 6-5 9s5 5 5 9"/></g></svg>
+          </span>
+          <span class="n">02</span>
+        </div>
+        <h3>Ten calm minutes</h3>
+        <p>Close your eyes. Let the light do the work while you decompress.</p>
+      </article>
+      <article class="reveal reveal--cell">
+        <div class="ritual-head">
+          <span class="ritual-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><g class="cycle"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4.4h-4.4"/></g></svg>
+          </span>
+          <span class="n">03</span>
+        </div>
+        <h3>Repeat daily</h3>
+        <p>Consistency is the protocol. Skin renewal compounds over weeks.</p>
+      </article>
+    </div>
+    <p class="micro">Follow the device's recommended protocol. Individual results vary.</p>
+  </div>
+</section>
+
+<!-- BENEFITS — bento -->
+<section id="benefits">
+  <div class="wrap">
+    <div class="bento-head reveal">
+      <h2 class="dual">
+        <span class="d1">What your skin</span>
+        <span class="d2">starts to show.</span>
+      </h2>
+      <div class="bento-guarantee">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.5l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10v-5z"/>
+          <path d="M9 12l2.2 2.2L15.5 9.8"/>
+        </svg>
+        <div>
+          <strong>90-day results guarantee</strong>
+          <span>Money back if you don't see a difference.</span>
+        </div>
+      </div>
+    </div>
+    <div class="bento-grid">
+      <figure class="bento-img reveal-img kb-b">
+        <img src="img/benefits.jpg"
+             srcset="img/benefits-800.jpg 800w, img/benefits.jpg 1200w"
+             sizes="(max-width: 860px) 100vw, 50vw"
+             width="1200" height="1600"
+             alt="A woman with calm, radiant skin, eyes closed in soft warm daylight."
+             loading="lazy" decoding="async">
+      </figure>
+      <div class="bento-cards">
+        <article class="bcard reveal">
+          <svg class="bicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true">
+            <path d="M3 9.5c4-3 14-3 18 0"/><path d="M3 15c4-3 14-3 18 0"/>
+          </svg>
+          <h3>Smoother, softer</h3>
+          <p>The look of fewer fine lines over consistent use.</p>
+        </article>
+        <article class="bcard reveal">
+          <svg class="bicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="12" cy="12" r="3.4"/><circle cx="12" cy="12" r="7.8" opacity=".5"/>
+          </svg>
+          <h3>Calmer, even tone</h3>
+          <p>More even-looking skin, with less visible redness.</p>
+        </article>
+        <article class="bcard reveal">
+          <svg class="bicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.9 1.9M16.8 16.8l1.9 1.9M18.7 5.3l-1.9 1.9M7.2 16.8l-1.9 1.9"/>
+          </svg>
+          <h3>Firmer, brighter</h3>
+          <p>Skin that looks rested and lit from within.</p>
+        </article>
+      </div>
+    </div>
+    <p class="micro">Individual results vary. Not a substitute for professional medical advice.</p>
+  </div>
+</section>
+
+<!-- SOCIAL PROOF -->
+<section id="results" style="background:var(--bg-elev)">
+  <div class="wrap testimonial reveal">
+    <figure class="t-thumb reveal">
+      <img src="img/testimonial.jpg"
+           srcset="img/testimonial-640.jpg 640w, img/testimonial.jpg 1000w"
+           sizes="(max-width: 600px) 70vw, 330px"
+           width="1000" height="1000"
+           alt="A woman reclining calmly while wearing the AXVOVA full-face LED red-light therapy mask." loading="lazy" decoding="async">
+    </figure>
+    <blockquote class="t-quote">
+      <span class="tq-sans">Eight weeks in,</span>
+      <span class="tq-serif"> my skin looks like it's finally caught up with me.</span>
+    </blockquote>
+    <div class="stars" aria-label="Rated 5 out of 5">★★★★★</div>
+    <p class="t-name">Early tester</p>
+    <p class="t-role">Verified customer · results vary</p>
+  </div>
+</section>
+
+<!-- BAND — lifestyle ritual scene -->
+<figure class="band band--tall reveal-img kb-c">
+  <img src="img/ritual-1800.jpg"
+       srcset="img/ritual-1200.jpg 1200w, img/ritual-1800.jpg 1800w"
+       sizes="100vw"
+       width="1800" height="1200"
+       alt="The AXVOVA mask resting on a warm-oak bedside table at golden hour, beside a glass of water and folded linen, a calm wind-down ritual."
+       loading="lazy" decoding="async">
+</figure>
+
+<!-- OFFER -->
+<section id="offer" class="offer">
+  <div class="wrap offer-grid">
+    <div class="reveal-img offer-img-wrap kb-b" data-par="28">
+      <img class="offer-img"
+           src="img/pdp-still-960.jpg"
+           srcset="img/pdp-still-640.jpg 640w, img/pdp-still-960.jpg 960w"
+           sizes="(max-width: 860px) 100vw, 46vw"
+           width="960" height="960"
+           alt="The AXVOVA full-face LED mask resting on warm bone linen. Sculpted matte panel, narrow eye cutouts, glow off."
+           loading="lazy" decoding="async">
+    </div>
+    <div class="reveal offer-copy">
+      <p class="eyebrow">The offer</p>
+      <p class="big">Professional results, without the clinic.</p>
+      <p style="margin:1em 0 2.2em;max-width:32ch;color:var(--fg-muted)">The clinic, distilled into ten minutes a day at home.</p>
+      <a class="btn" href="#">Shop AXVOVA. 90-day guarantee</a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" style="background:var(--bg-elev)">
+  <div class="wrap">
+    <p class="eyebrow reveal" style="display:block;text-align:center;margin-bottom:44px">Questions</p>
+    <div class="faq reveal">
+      <details><summary>Is it safe for my eyes and skin?</summary><p>AXVOVA is designed for comfortable at-home use. Follow the included guidance; eye comfort and contraindications are covered on the Safety page. If irritation occurs, stop use.</p></details>
+      <details><summary>How quickly will I see results?</summary><p>Skin renewal compounds with consistent use over weeks rather than days. Individual results vary. There is no guaranteed timeline.</p></details>
+      <details><summary>How long is each session?</summary><p>About ten minutes a day, following the device's recommended protocol.</p></details>
+      <details><summary>Is it really FDA cleared?</summary><p>AXVOVA uses FDA-<em>cleared</em> device technology (cleared, not "approved"; they're different regulatory terms). Details on the Science page.</p></details>
+      <details><summary>What does the 90-day guarantee cover?</summary><p>If you don't see a difference within 90 days, you're covered by our money-back guarantee. Full terms on the Guarantee &amp; Returns page.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST GRID -->
+<div class="trust">
+  <div class="reveal reveal--cell"><strong>FDA cleared</strong>Cleared device technology</div>
+  <div class="reveal reveal--cell"><strong>90-day guarantee</strong>Money back if no difference</div>
+  <div class="reveal reveal--cell"><strong>Free US shipping</strong>Fast, discreet</div>
+  <div class="reveal reveal--cell"><strong>Secure checkout</strong>Shop Pay &amp; cards</div>
+</div>
+
+<!-- NEWSLETTER / IDENTITY -->
+<section class="news">
+  <div class="wrap reveal">
+    <p class="eyebrow">Stay in the light</p>
+    <h2>This isn't vanity. It's recognising yourself again.</h2>
+    <form onsubmit="return false">
+      <label for="email-news" class="sr-only">Email address</label>
+      <input id="email-news" name="email" type="email" autocomplete="email" placeholder="Your email" required>
+      <button class="btn" type="submit">Keep me posted</button>
+    </form>
+  </div>
+</section>
+
+<!-- INSTAGRAM — moving marquee -->
+<section class="ig" aria-label="AXVOVA on Instagram">
+  <h2 class="ig-head reveal">
+    <span class="ig-s1">Follow along on</span>
+    <img class="ig-chip" src="img/ig-4.jpg" alt="" width="64" height="64" decoding="async">
+    <span class="ig-s2">Instagram</span>
+  </h2>
+  <div class="cf reveal" role="group" aria-roledescription="carousel" aria-label="AXVOVA on Instagram">
+    <div class="cf-stage" id="cfStage">
+      <div class="cf-card">
+        <button class="cf-card-btn" type="button" aria-label="Show image 1, lit from within">
+          <img src="img/ig-1.jpg" width="800" height="800" alt="The AXVOVA LED mask glowing warm red, propped on a soft bone surface." loading="lazy" decoding="async">
+        </button>
+        <span class="cf-card-title">lit from within</span>
+      </div>
+      <div class="cf-card">
+        <button class="cf-card-btn" type="button" aria-label="Show image 2, ten quiet minutes">
+          <img src="img/ig-2.jpg" width="800" height="800" alt="A woman wearing the AXVOVA LED mask, warm red glow across her skin." loading="lazy" decoding="async">
+        </button>
+        <span class="cf-card-title">ten quiet minutes</span>
+      </div>
+      <div class="cf-card">
+        <button class="cf-card-btn" type="button" aria-label="Show image 3, on the shelf">
+          <img src="img/ig-3.jpg" width="800" height="800" alt="The AXVOVA mask in a calm flat-lay with folded linen and ceramic dishes." loading="lazy" decoding="async">
+        </button>
+        <span class="cf-card-title">on the shelf</span>
+      </div>
+      <div class="cf-card">
+        <button class="cf-card-btn" type="button" aria-label="Show image 4, skin caught up">
+          <img src="img/ig-4.jpg" width="800" height="800" alt="Calm, radiant skin in soft warm natural light." loading="lazy" decoding="async">
+        </button>
+        <span class="cf-card-title">skin, caught up</span>
+      </div>
+      <div class="cf-card">
+        <button class="cf-card-btn" type="button" aria-label="Show image 5, the wind-down corner">
+          <img src="img/ig-5.jpg" width="800" height="800" alt="The AXVOVA mask resting on a soft bouclé armchair with a throw." loading="lazy" decoding="async">
+        </button>
+        <span class="cf-card-title">the wind-down corner</span>
+      </div>
+      <div class="cf-card">
+        <button class="cf-card-btn" type="button" aria-label="Show image 6, the ritual nightly">
+          <img src="img/ig-6.jpg" width="800" height="800" alt="A woman relaxing while wearing the AXVOVA LED mask." loading="lazy" decoding="async">
+        </button>
+        <span class="cf-card-title">the ritual, nightly</span>
+      </div>
+    </div>
+    <p class="sr-only" id="cfStatus" aria-live="polite"></p>
+    <div class="cf-controls">
+      <button class="cf-arrow" type="button" data-cf="prev" aria-label="Previous image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5 7.5 12 15 19.5"/></svg>
+      </button>
+      <div class="cf-dots" id="cfDots"></div>
+      <button class="cf-arrow" type="button" data-cf="next" aria-label="Next image">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5 16.5 12 9 19.5"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div><div class="fbrand">AXVOVA</div><p style="margin-top:12px;max-width:26ch;color:rgba(244,241,236,.72)">Professional light therapy, refined for everyday.</p></div>
+      <div><a href="#science">The science</a><a href="#results">Results</a><a href="#faq">FAQ</a><a href="#">Guarantee &amp; returns</a></div>
+      <div><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Shipping</a><a href="#">Safety &amp; contraindications</a></div>
+    </div>
+    <div class="legal">© <span id="yr"></span> AXVOVA. FDA cleared (not FDA approved). These statements have not been evaluated to diagnose, treat, cure or prevent any disease. Individual results vary.</div>
+  </div>
+</footer>
+
+<script>
+  /* Gate the hide-then-reveal styles on JS being on; CSS uses .js-reveal on <html>.
+     Without this, noscript users + crawlers see blank sections. */
+  document.documentElement.classList.add('js-reveal');
+
+  /* Hero video — force inline muted autoplay on mobile. iOS only autoplays a
+     video that is muted + playsinline, needs the muted *property* (not just the
+     attribute), and a real .play() call. Retry on first interaction / tab show. */
+  (function(){
+    var hv=document.querySelector('.hero-vid');
+    if(!hv)return;
+    hv.muted=true; hv.defaultMuted=true; hv.playsInline=true;
+    hv.setAttribute('muted','');
+    function play(){ var p=hv.play(); if(p&&p.catch)p.catch(function(){}); }
+    play();
+    hv.addEventListener('loadeddata',play);
+    hv.addEventListener('canplaythrough',play);
+    ['touchstart','pointerdown','scroll'].forEach(function(ev){
+      addEventListener(ev,function once(){play();removeEventListener(ev,once)},{passive:true});
+    });
+    document.addEventListener('visibilitychange',function(){if(!document.hidden)play()});
+  })();
+
+  var hdr=document.getElementById('hdr');
+  addEventListener('scroll',function(){hdr.classList.toggle('solid',scrollY>40)},{passive:true});
+
+  var mb=document.getElementById('menuBtn'),mob=document.getElementById('mobile');
+  mb.addEventListener('click',function(){mob.classList.toggle('open')});
+  mob.addEventListener('click',function(e){if(e.target.tagName==='A')mob.classList.remove('open')});
+
+  /* Scroll reveal: text rises + de-blurs, media wipes open + settles (CSS
+     owns the look). Stagger each element behind its revealing siblings so
+     grids and columns cascade. Trigger ~10% before fully in view. */
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      if(!e.isIntersecting)return;
+      var el=e.target,
+          sibs=[].slice.call(el.parentNode.children).filter(function(n){
+            return n.classList&&(n.classList.contains('reveal')||n.classList.contains('reveal-img'))}),
+          idx=Math.max(0,sibs.indexOf(el));
+      setTimeout(function(){el.classList.add('in')}, idx*90);
+      io.unobserve(el);
+    });
+  },{threshold:.16,rootMargin:'0px 0px -10% 0px'});
+  document.querySelectorAll('.reveal,.reveal-img').forEach(function(el){io.observe(el)});
+
+  /* Scroll-linked parallax (Framer "scroll transform") — rAF-throttled,
+     passive, transform-only, reduced-motion safe. */
+  var prm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!prm){
+    var pars=[].slice.call(document.querySelectorAll('[data-par]'));
+    var ticking=false;
+    function pframe(){
+      var vh=innerHeight;
+      pars.forEach(function(el){
+        var r=el.getBoundingClientRect();
+        /* Skip elements completely off-screen — keeps initial transform near zero
+           and avoids the multi-thousand-px snap on first paint. */
+        if(r.bottom < -vh || r.top > vh*2){ el.style.transform='translate3d(0,0,0)'; return; }
+        var prog=(r.top + r.height/2 - vh/2)/vh;
+        if(prog>1)prog=1; else if(prog<-1)prog=-1; /* clamp to -1..1 around viewport centre */
+        var amt=parseFloat(el.getAttribute('data-par'))||0;
+        el.style.transform='translate3d(0,'+(prog*amt*-1).toFixed(2)+'px,0)';
+      });
+      ticking=false;
+    }
+    addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(pframe)}},{passive:true});
+    addEventListener('resize',function(){if(!ticking){ticking=true;requestAnimationFrame(pframe)}},{passive:true});
+    requestAnimationFrame(pframe);
+  }
+
+  /* Instagram — 3D coverflow (vanilla; keyboard, swipe, reduced-motion safe) */
+  (function(){
+    var stage=document.getElementById('cfStage');
+    if(!stage)return;
+    var cards=[].slice.call(stage.querySelectorAll('.cf-card')),
+        dotsWrap=document.getElementById('cfDots'),
+        statusEl=document.getElementById('cfStatus'),
+        prevBtn=document.querySelector('[data-cf="prev"]'),
+        nextBtn=document.querySelector('[data-cf="next"]'),
+        n=cards.length,
+        active=Math.floor((n-1)/2),
+        dots=[],x0=null,dragged=false;
+
+    cards.forEach(function(card,i){
+      var d=document.createElement('button');
+      d.type='button';d.className='cf-dot';
+      d.setAttribute('aria-label','Go to image '+(i+1));
+      d.addEventListener('click',function(){go(i)});
+      dotsWrap.appendChild(d);dots.push(d);
+      card.querySelector('.cf-card-btn').addEventListener('click',function(){
+        if(dragged){dragged=false;return}
+        go(i);
+      });
+    });
+
+    function render(){
+      var w=cards[0].offsetWidth||240;
+      cards.forEach(function(card,i){
+        var off=i-active,ax=Math.abs(off),
+            op=ax===0?1:ax===1?1:ax===2?0.82:ax===3?0.55:0;
+        card.style.transform='translate(calc(-50% + '+(off*w*0.62).toFixed(1)+'px), -50%) '+
+          'rotateY('+(-off*42)+'deg) scale('+(off===0?1:0.82)+')';
+        card.style.zIndex=String(100-ax);
+        card.style.opacity=String(op);
+        card.style.pointerEvents=ax>3?'none':'';
+        card.classList.toggle('is-active',off===0);
+        var btn=card.querySelector('.cf-card-btn');
+        btn.tabIndex=ax>3?-1:0;
+        if(off===0){btn.setAttribute('aria-current','true')}else{btn.removeAttribute('aria-current')}
+      });
+      dots.forEach(function(d,i){
+        if(i===active){d.setAttribute('aria-current','true')}else{d.removeAttribute('aria-current')}
+      });
+      prevBtn.disabled=active===0;
+      nextBtn.disabled=active===n-1;
+      var t=cards[active].querySelector('.cf-card-title');
+      statusEl.textContent='Image '+(active+1)+' of '+n+(t?': '+t.textContent:'');
+    }
+    function go(i){active=Math.max(0,Math.min(n-1,i));render()}
+
+    prevBtn.addEventListener('click',function(){go(active-1)});
+    nextBtn.addEventListener('click',function(){go(active+1)});
+    document.querySelector('.cf').addEventListener('keydown',function(e){
+      if(e.key==='ArrowLeft'){e.preventDefault();go(active-1)}
+      else if(e.key==='ArrowRight'){e.preventDefault();go(active+1)}
+    });
+
+    /* pointer / touch swipe */
+    stage.addEventListener('pointerdown',function(e){x0=e.clientX;dragged=false});
+    stage.addEventListener('pointermove',function(e){
+      if(x0!==null&&Math.abs(e.clientX-x0)>10)dragged=true;
+    });
+    stage.addEventListener('pointerup',function(e){
+      if(x0===null)return;
+      var dx=e.clientX-x0;x0=null;
+      if(dx>44){go(active-1)}else if(dx<-44){go(active+1)}
+    });
+    stage.addEventListener('pointercancel',function(){x0=null});
+
+    var rt;
+    addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(render,120)},{passive:true});
+    render();
+
+    /* Auto-cycle so the coverflow never sits static. Pauses on user
+       interaction, off-screen, and prefers-reduced-motion. */
+    var autoTimer=null,paused=false,onScreen=false,
+        reduce=window.matchMedia('(prefers-reduced-motion: reduce)');
+    function tick(){if(!paused&&onScreen&&!reduce.matches){go((active+1)%n)}}
+    function startAuto(){stopAuto();autoTimer=setInterval(tick,4800)}
+    function stopAuto(){if(autoTimer){clearInterval(autoTimer);autoTimer=null}}
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          onScreen=e.isIntersecting;
+          if(onScreen&&!reduce.matches&&!paused)startAuto();
+          else stopAuto();
+        });
+      },{threshold:.25}).observe(stage);
+    }
+    var cf=document.querySelector('.cf');
+    ['pointerdown','focusin'].forEach(function(ev){
+      cf.addEventListener(ev,function(){paused=true;stopAuto()},{passive:true});
+    });
+    cf.addEventListener('mouseenter',function(){paused=true;stopAuto()});
+    cf.addEventListener('mouseleave',function(){paused=false;if(onScreen&&!reduce.matches)startAuto()});
+    if(reduce.addEventListener){
+      reduce.addEventListener('change',function(){
+        if(reduce.matches)stopAuto();else if(onScreen&&!paused)startAuto();
+      });
+    }
+  })();
+
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
